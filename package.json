@@ -1,0 +1,15 @@
+{
+    "name": "littledocs",
+    "version": "0.0.0",
+    "private": true,
+    "license": "MIT",
+    "description": "Builds small docs sites from Markdown and a config file.",
+    "type": "module",
+    "bin": "bin/littledocs.js",
+    "files": ["bin", "src", "theme"],
+    "engines": { "node": ">=20" },
+    "scripts": {
+        "docs": "node bin/littledocs.js build docs",
+        "test": "node --test"
+    }
+}

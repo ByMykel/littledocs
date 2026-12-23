@@ -1,0 +1,89 @@
+.preview {
+    margin: 1rem 0 1.5rem;
+    padding: 1.75rem 1rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.preview-parts {
+    width: 15rem;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.preview-parts > div + div {
+    margin-top: 0.4rem;
+}
+
+.preview .nav-group:last-child,
+.preview .nav-extra,
+.preview li {
+    margin-bottom: 0;
+}
+
+.preview .nav-sep {
+    display: none;
+}
+
+.preview .brand-menu {
+    position: static;
+}
+
+.preview a {
+    text-decoration: none;
+}
+
+.preview-wide {
+    padding: 0 1.25rem 1.25rem;
+    background: var(--bg);
+}
+
+.preview-wide .pager {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* The page is bigger than the box. It needs more than 860px to look like it does on a computer */
+.preview-page {
+    container-type: inline-size;
+    height: 30rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.preview-page.small {
+    height: 13rem;
+}
+
+.preview-page iframe {
+    --scale: 0.7;
+    width: calc(100% / var(--scale));
+    height: calc(100% / var(--scale));
+    border: 0;
+    transform: scale(var(--scale));
+    transform-origin: 0 0;
+}
+
+@container (min-width: 518px) {
+    .preview-page iframe {
+        --scale: 0.6;
+    }
+}
+
+@container (min-width: 570px) {
+    .preview-page iframe {
+        --scale: 0.66;
+    }
+}
+
+@container (min-width: 650px) {
+    .preview-page iframe {
+        --scale: 0.75;
+    }
+}
