@@ -148,7 +148,7 @@ main {
         display: block;
     }
     main {
-        padding-top: 4.5rem;
+        padding: 4.5rem 0 1.5rem;
     }
 }
 
