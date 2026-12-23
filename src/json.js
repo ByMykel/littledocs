@@ -1,7 +1,6 @@
 /** Pages made from JSON files: how to get each one, its fields and an example. */
 import fs from "node:fs";
 import path from "node:path";
-import { highlight } from "./highlight.js";
 import { codeBlock, escapeHtml, formatCount, formatSize, table } from "./html.js";
 import { markdownLink, pager } from "./layout.js";
 import { inline } from "./markdown.js";
@@ -141,20 +140,6 @@ export function loadEndpoints(json) {
     });
 }
 
-const camel = s => s.replace(/_(\w)/g, (_, c) => c.toUpperCase());
-
-/** Ways to download a file. The names of the variables come from the file. */
-export function snippets(url) {
-    const file = url.split("/").pop();
-    const name = file.replace(".json", "");
-    return [
-        { name: "URL", code: url },
-        { name: "curl", lang: "sh", code: `curl -L ${url} -o ${file}` },
-        { name: "JavaScript", lang: "js", code: `const res = await fetch("${url}");\nconst ${camel(name)} = await res.json();` },
-        { name: "Python", lang: "py", code: `import requests\n\n${name} = requests.get("${url}").json()` },
-    ];
-}
-
 const fieldsTable = fields =>
     table(
         [{ html: "Field" }, { html: "Type" }, { html: "Description" }],
@@ -166,7 +151,7 @@ const fieldsTable = fields =>
     );
 
 export function endpointPage(endpoint, previous, next, json) {
-    const { title, description, markdown, count, unit, size, url, file, notes, schema, sample } = endpoint;
+    const { title, description, markdown, count, unit, size, url, notes, schema, sample } = endpoint;
     const isLarge = size > LARGE_FILE;
     const content = [
         `<h1>${escapeHtml(title)}</h1>`,
@@ -174,7 +159,7 @@ export function endpointPage(endpoint, previous, next, json) {
         markdownLink(markdown),
         '<h2 id="request">Request</h2>',
         `<div class="meta"><span>${formatCount(count)} ${unit}</span><span${isLarge ? ' class="warn"' : ""}>${formatSize(size)}${isLarge ? ", large download" : ""}</span><a href="${url}" target="_blank" rel="noopener">Open raw file ↗</a></div>`,
-        codeBlock({ id: "request-code", label: file, tabs: snippets(url).map(({ name, code, lang }) => ({ name, html: highlight(code, lang) })) }),
+        codeBlock({ id: "request-code", tabs: [{ name: "URL", html: escapeHtml(url) }] }),
         notes.length ? `<ul>${notes.map(note => `<li>${inline(note)}</li>`).join("")}</ul>` : "",
         '<h2 id="schema">Schema</h2>',
         ...schema.map(({ text, fields }) => `<p>${inline(text)}</p>${fields ? fieldsTable(fields) : ""}`),
@@ -238,10 +223,9 @@ export function markdownFiles(config, endpoints) {
         )
         .join("\n");
     const tips = `## Tips\n\n${json.tips.map(tip => `- ${tip}`).join("\n")}`;
-    const example = snippets(endpoints[0].url).find(({ name }) => name === "JavaScript").code;
     return {
         "llms.txt": `${intro}\n\n## Endpoints\n\n${list}\n\n${tips}\n\n## Optional\n\n- [Everything in one file](${config.url}llms-full.txt): every schema and example\n`,
-        "index.md": `${intro}\n\n## Fetch data\n\n\`\`\`js\n${example}\n\`\`\`\n\n## Endpoints\n\n${list}\n\n${tips}\n`,
+        "index.md": `${intro}\n\n## Endpoints\n\n${list}\n\n${tips}\n`,
         "llms-full.txt": `${intro}\n\n${tips}\n\n${endpoints.map(endpoint => endpointMarkdown(endpoint, json, 2)).join("\n")}`,
         ...Object.fromEntries(endpoints.map(endpoint => [endpoint.markdown, endpointMarkdown(endpoint, json)])),
     };

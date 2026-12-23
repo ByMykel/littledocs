@@ -8,7 +8,7 @@ If your project has public JSON files, `littledocs` can read them and make a pag
 ## What each page has {#what}
 
 - How many items the file has and its size
-- How to download it with curl, JavaScript and Python
+- Its URL, with a copy button
 - A table with every field, its type, and if some items don't have it
 - A real item as an example, the one with the most data
 
