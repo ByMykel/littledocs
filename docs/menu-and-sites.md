@@ -35,7 +35,7 @@ links: [{ label: "Privacy", url: "https://example.com/privacy/", icon: "shield" 
 
 {{preview.links}}
 
-`repo` adds a GitHub link. The icons for `links` are `github` and `shield`, or leave `icon` out. With `sameTab: true` the link doesn't open a new tab.
+`repo` adds a GitHub link. The icons for `links` are `github`, `npm` and `shield`, or leave `icon` out. With `sameTab: true` the link doesn't open a new tab.
 
 ## Previous and next {#pager}
 

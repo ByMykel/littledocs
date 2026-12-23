@@ -23,6 +23,17 @@ const LANGUAGES = {
         ["null", /\b(?:null|undefined)\b/],
         ["num", NUMBER],
     ],
+    ts: [
+        ["comment", /\/\/.*|\/\*[\s\S]*?\*\//],
+        ["str", STRING],
+        ["str", /`(?:[^`\\]|\\.)*`/],
+        ["key", /(?<![\w$?.] ?)[\w$]+(?=\??:)/],
+        ["keyword", /\b(?:import|export|default|from|const|let|await|async|function|return|new|if|else|for|of|throw|interface|extends|implements|readonly|as)\b|\btype(?= \w)/],
+        ["bool", /\b(?:true|false)\b/],
+        ["null", /\b(?:null|undefined)\b/],
+        ["num", /\b(?:string|number|boolean|unknown|any|void|never|[A-Z]\w*)\b/],
+        ["num", NUMBER],
+    ],
     py: [
         ["comment", /#.*/],
         ["str", STRING],

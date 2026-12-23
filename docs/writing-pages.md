@@ -93,7 +93,7 @@ After the language goes the title of the block:
 { "name": "demo", "private": true }
 ```
 
-These languages have colors: `js`, `json`, `md`, `css`, `html`, `yaml`, `py` and `sh`. Any other name works too, without colors.
+These languages have colors: `js`, `ts`, `json`, `md`, `css`, `html`, `yaml`, `py` and `sh`. Any other name works too, without colors.
 
 To show a code block inside another, like here, use four backticks for the outer one.
 
