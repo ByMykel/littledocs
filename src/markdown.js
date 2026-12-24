@@ -1,5 +1,5 @@
 import { highlight } from "./highlight.js";
-import { codeBlock, escapeHtml, linkAttrs, table } from "./html.js";
+import { ALERTS, alert, codeBlock, escapeHtml, linkAttrs, table } from "./html.js";
 
 const slug = text =>
     text
@@ -47,15 +47,22 @@ const cellsOf = row =>
 // A fence with more backticks can have other fences inside
 const FENCE = /^(`{3,})(\w*) ?(.*)$/;
 const LIST_ITEM = /^(-|\d+\.) /;
-const startsBlock = line => /^(#{2,4} |```|:::|<|\|)/.test(line) || LIST_ITEM.test(line);
+const startsBlock = line => /^(#{2,4} |```|:::|<|\||>)/.test(line) || LIST_ITEM.test(line);
+
+const QUOTE = /^> ?/;
+const ALERT = /^\[!(\w+)\]\s*$/;
 
 /** Turns a page into HTML, with the list of its sections for "On this page". */
 export function renderMarkdown(source) {
+    const toc = [];
+    return { html: renderBlocks(source, toc, { next: 0 }), toc };
+}
+
+/** `ids` counts the code blocks, so the ones inside a quote don't repeat the id of another. */
+function renderBlocks(source, toc, ids) {
     const lines = source.split("\n");
     const html = [];
-    const toc = [];
     let i = 0;
-    let blocks = 0;
 
     const until = end => {
         const from = i;
@@ -73,7 +80,7 @@ export function renderMarkdown(source) {
 
     const block = (label, fences) =>
         codeBlock({
-            id: `code${blocks++}`,
+            id: `code${ids.next++}`,
             label,
             tabs: fences.map(({ name, code, lang }) => ({ name, html: highlight(code, lang) })),
         });
@@ -120,6 +127,13 @@ export function renderMarkdown(source) {
             const tag = line.startsWith("-") ? "ul" : "ol";
             const items = until(l => !LIST_ITEM.test(l)).map(l => `<li>${inline(l.replace(LIST_ITEM, ""))}</li>`);
             html.push(`<${tag}>${items.join("")}</${tag}>`);
+        } else if (line.startsWith(">")) {
+            const content = until(l => !l.startsWith(">")).map(l => l.replace(QUOTE, ""));
+            const [, name] = content[0].match(ALERT) ?? [];
+            const type = name?.toLowerCase();
+            if (type && !ALERTS.includes(type)) throw new Error(`There is no alert called "${name}". Use one of these: ${ALERTS.join(", ").toUpperCase()}`);
+            const body = renderBlocks(content.slice(type ? 1 : 0).join("\n"), toc, ids);
+            html.push(type ? alert(type, body) : `<blockquote>\n${body}\n</blockquote>`);
         } else if (line.startsWith("<")) {
             const raw = until(l => !l.trim()).join("\n");
             for (const [, id, label] of raw.matchAll(/id="([^"]+)" data-toc="([^"]+)"/g)) toc.push([id, label]);
@@ -131,5 +145,5 @@ export function renderMarkdown(source) {
         }
     }
 
-    return { html: html.join("\n"), toc };
+    return html.join("\n");
 }

@@ -46,12 +46,13 @@ Old files aren't deleted. If you remove a page, delete the output folder before 
 | `src/build.js` | The steps of the build |
 | `src/markdown.js` | Markdown to HTML |
 | `src/layout.js` | Everything around the page |
-| `src/html.js` | Code blocks and tables |
+| `src/html.js` | Code blocks, tables and alerts |
+| `src/icons.js` | The SVG of each icon |
 | `src/highlight.js` | Colors of the code |
 | `src/json.js` | Pages made from JSON files |
 | `src/llms.js` | Text files for LLMs |
 | `src/contributors.js` | List of contributors from GitHub |
-| `icons/` | Icons for the links of the menu |
+| `icons/` | Icons for the links of the menu and the alerts |
 | `theme/` | Styles, scripts and fonts, copied as they are |
 
 A change in `src` or `theme` reaches every site the next time it's built.

@@ -1,3 +1,5 @@
+import { loadIcon } from "./icons.js";
+
 export const escapeHtml = s =>
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -29,6 +31,22 @@ export function codeBlock({ id, label, tabs, scroll = false }) {
         )
         .join("");
     return `<div class="code-block"><div class="code-head">${head}<button type="button" class="copy" aria-label="Copy code"></button></div>${scroll ? `<div class="scroll">${panels}</div>` : panels}</div>`;
+}
+
+const ALERT_ICONS = {
+    note: "info",
+    tip: "lightbulb",
+    important: "warning-circle",
+    warning: "warning",
+    caution: "warning-octagon",
+};
+
+export const ALERTS = Object.keys(ALERT_ICONS);
+
+/** `type` is one of ALERTS. */
+export function alert(type, html) {
+    const title = type[0].toUpperCase() + type.slice(1);
+    return `<div class="alert ${type}"><p class="alert-title">${loadIcon(ALERT_ICONS[type])}${title}</p>\n${html}\n</div>`;
 }
 
 /** `columns` are { html, num }, `rows` are lists of HTML cells. */

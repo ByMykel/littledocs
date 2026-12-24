@@ -46,7 +46,7 @@ npx github:ByMykel/littledocs build my-docs
 - No dependencies, and nothing loaded from other sites
 
 <div class="cards">
-<a href="writing-pages.html"><b>Pages in Markdown</b>Tables, tabs, numbers, and code with colors and a copy button.</a>
+<a href="writing-pages.html"><b>Pages in Markdown</b>Tables, tabs, alerts, numbers, and code with colors and a copy button.</a>
 <a href="menu-and-sites.html#sites"><b>Several sites</b>A menu to go from one of your sites to another.</a>
 <a href="variables.html"><b>Variables</b>Versions and counts that come from your project.</a>
 <a href="styles-and-scripts.html"><b>Your own style</b>Change the colors, or add your CSS and JavaScript.</a>

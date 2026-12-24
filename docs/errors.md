@@ -24,6 +24,7 @@ description: What each error means and how to fix it.
 | `Expected "key: value" and got "..."` | A line at the top of the page has no `:` |
 | `x.md uses \{{name}}, but it isn't in the config` | Add it to `vars`, or put a `\` before the braces |
 | `Code block "..." isn't closed` | Add the closing backticks, alone in their line |
+| `There is no alert called "..."` | Use one of the [five types](writing-pages.html#alerts) |
 | `":::tabs ..." isn't closed` | Add a line with `:::` after the last code block |
 
 ## Only a warning {#warnings}

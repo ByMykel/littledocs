@@ -35,6 +35,20 @@ test("tables, lists and highlighted code", () => {
     assert.match(html, /<span class="t-key">&quot;k&quot;<\/span>: <span class="t-str">&quot;https:\/\/x&quot;<\/span>/);
 });
 
+test("alerts and quotes", () => {
+    const { html } = renderMarkdown("text\n> [!NOTE]\n> One **two**\n> three\n>\n> - a\n> - b\n\n> [!caution]\n> Careful\n\n> Just [!NOTE] a quote\nafter");
+    assert.match(html, /^<p>text<\/p>\n<div class="alert note"><p class="alert-title"><svg.*<\/svg>Note<\/p>\n<p>One <strong>two<\/strong>\nthree<\/p>\n<ul><li>a<\/li><li>b<\/li><\/ul>\n<\/div>/);
+    assert.match(html, /<div class="alert caution">.*Caution<\/p>\n<p>Careful<\/p>/);
+    assert.match(html, /<blockquote>\n<p>Just \[!NOTE\] a quote<\/p>\n<\/blockquote>\n<p>after<\/p>$/);
+    assert.throws(() => renderMarkdown("> [!INFO]\n> x"), /no alert called "INFO".*NOTE, TIP, IMPORTANT, WARNING, CAUTION/);
+});
+
+test("code and sections inside an alert", () => {
+    const { html, toc } = renderMarkdown("```js a\n1\n```\n\n> [!TIP]\n> ## Inside\n> ```js b\n> 2\n> ```\n\n```js c\n3\n```");
+    assert.deepEqual(html.match(/<pre id="[^"]+"/g), ['<pre id="code0-p0"', '<pre id="code1-p0"', '<pre id="code2-p0"']);
+    assert.deepEqual(toc, [["inside", "Inside"]]);
+});
+
 test("a code block that isn't closed is an error", () => {
     assert.throws(() => renderMarkdown("```js a.js\ncode"), /isn't closed/);
 });

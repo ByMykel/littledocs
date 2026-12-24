@@ -63,6 +63,48 @@ Links that start with `http` open in a new tab.
 
 Each item is one line, and lists can't go inside other lists.
 
+## Quotes and alerts {#alerts}
+
+Alerts are written like on GitHub, so they also work in a README:
+
+```md Markdown
+> [!NOTE]
+> Useful information, even for someone who only skims the page.
+
+> [!TIP]
+> Advice to do something better or more easily.
+
+> [!IMPORTANT]
+> Something you need to know to make it work.
+
+> [!WARNING]
+> Something that needs attention now, to avoid problems.
+
+> [!CAUTION]
+> What can go wrong if you do something.
+```
+
+> [!NOTE]
+> Useful information, even for someone who only skims the page.
+
+> [!TIP]
+> Advice to do something better or more easily.
+
+> [!IMPORTANT]
+> Something you need to know to make it work.
+
+> [!WARNING]
+> Something that needs attention now, to avoid problems.
+
+> [!CAUTION]
+> What can go wrong if you do something.
+
+They can have several paragraphs, lists, links and code. All their lines start with `>`, also the empty ones.
+
+Without the first line, it's a normal quote:
+
+> Just a quote.
+
 ## Tables {#tables}
 
 ```md Markdown

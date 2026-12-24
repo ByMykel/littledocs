@@ -16,6 +16,12 @@
     --t-bool: #cf222e;
     --t-null: #8c959f;
     --t-comment: #8c959f;
+
+    --note: #0969da;
+    --tip: #1a7f37;
+    --important: #8250df;
+    --warning: #9a6700;
+    --caution: #d1242f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,6 +42,12 @@
         --t-bool: #ff7b72;
         --t-null: #8b949e;
         --t-comment: #6e7681;
+
+        --note: #4493f8;
+        --tip: #3fb950;
+        --important: #ab7df8;
+        --warning: #d29922;
+        --caution: #f85149;
     }
 }
 
@@ -604,6 +616,63 @@ code {
 
 .meta .warn {
     color: #c2410c;
+}
+
+/* ---------- quotes and alerts ---------- */
+
+blockquote {
+    margin: 1rem 0 1.5rem;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 3px solid var(--border);
+}
+
+.alert {
+    margin: 1rem 0 1.5rem;
+    padding: 0.35rem 1rem;
+    background: color-mix(in srgb, var(--alert) 7%, var(--bg));
+    border: 1px solid color-mix(in srgb, var(--alert) 30%, var(--bg));
+    border-radius: 10px;
+}
+
+blockquote > *,
+.alert > * {
+    margin-block: 0.4rem;
+}
+
+.alert > .code-block,
+.alert > .table-wrap {
+    margin-block: 0.75rem;
+    background: var(--bg);
+}
+
+.alert-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--alert) !important;
+    font-weight: 550;
+}
+
+.alert-title svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.alert.note {
+    --alert: var(--note);
+}
+.alert.tip {
+    --alert: var(--tip);
+}
+.alert.important {
+    --alert: var(--important);
+}
+.alert.warning {
+    --alert: var(--warning);
+}
+.alert.caution {
+    --alert: var(--caution);
 }
 
 /* ---------- code block ---------- */

@@ -3,20 +3,17 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { contributorsHtml, loadContributors } from "./contributors.js";
 import { escapeHtml, formatCount } from "./html.js";
+import { loadIcon } from "./icons.js";
 import { endpointPage, loadEndpoints, markdownFiles } from "./json.js";
 import { llmsFiles } from "./llms.js";
 import { markdownLink, pager, renderPage } from "./layout.js";
 import { inline, readFrontMatter, renderMarkdown } from "./markdown.js";
 
 const THEME = fileURLToPath(new URL("../theme", import.meta.url));
-const ICONS = fileURLToPath(new URL("../icons", import.meta.url));
 
 const list = text => (text ? text.split(",").map(item => item.trim()) : []);
 
 const read = file => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-
-export const iconNames = () =>
-    fs.readdirSync(ICONS).filter(file => file.endsWith(".svg")).map(file => file.slice(0, -4)).sort();
 
 async function loadConfig(folder) {
     // .mjs is for projects whose package.json doesn't have "type": "module"
@@ -27,18 +24,6 @@ async function loadConfig(folder) {
         if (!config[key]) throw new Error(`${path.basename(file)} needs "${key}"`);
     }
     return config;
-}
-
-/** An SVG file of the site, or the name of one in `icons`. It goes inside the page, so `currentColor` is the color of the text. */
-export function loadIcon(folder, icon) {
-    const own = icon.endsWith(".svg");
-    const file = own ? path.resolve(folder, icon) : path.join(ICONS, `${icon}.svg`);
-    if (!fs.existsSync(file)) {
-        throw new Error(own ? `Icon not found: ${file}` : `There is no icon called "${icon}". Use an SVG file or one of these: ${iconNames().join(", ")}`);
-    }
-    const svg = read(file).match(/<svg[\s>][\s\S]*<\/svg>/)?.[0];
-    if (!svg) throw new Error(`${file} isn't an SVG`);
-    return svg.replace("<svg", '<svg aria-hidden="true"');
 }
 
 function loadPage(folder, id, vars, config) {
@@ -112,7 +97,7 @@ export async function build(folder, { out, offline = false } = {}) {
     }
 
     const links = [...(config.repo ? [{ label: "GitHub", url: config.repo, icon: "github-logo" }] : []), ...(config.links ?? [])]
-        .map(link => ({ ...link, icon: link.icon && loadIcon(folder, link.icon) }));
+        .map(link => ({ ...link, icon: link.icon && loadIcon(link.icon, folder) }));
     const site = { icon: files.has("favicon.svg") ? "favicon.svg" : "", ...config, links, files };
     const rendered = pages.map(page => [`${page.id}.html`, renderPage(site, nav, page)]);
 
