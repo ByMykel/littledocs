@@ -104,6 +104,10 @@
     margin: 0;
 }
 
+.icon-list code {
+    white-space: nowrap;
+}
+
 .icon-list svg {
     flex: none;
     width: 18px;

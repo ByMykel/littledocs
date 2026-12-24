@@ -111,7 +111,7 @@ export async function build(folder, { out, offline = false } = {}) {
         own.forEach((page, i) => (page.content += `\n${pager(own[i - 1], own[i + 1])}`));
     }
 
-    const links = [...(config.repo ? [{ label: "GitHub", url: config.repo, icon: "github" }] : []), ...(config.links ?? [])]
+    const links = [...(config.repo ? [{ label: "GitHub", url: config.repo, icon: "github-logo" }] : []), ...(config.links ?? [])]
         .map(link => ({ ...link, icon: link.icon && loadIcon(folder, link.icon) }));
     const site = { icon: files.has("favicon.svg") ? "favicon.svg" : "", ...config, links, files };
     const rendered = pages.map(page => [`${page.id}.html`, renderPage(site, nav, page)]);

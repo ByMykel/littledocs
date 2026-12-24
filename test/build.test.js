@@ -89,8 +89,8 @@ test("icons of the links", async () => {
     const html = async icon => fs.readFileSync(path.join((await build(site(icon))).out, "index.html"), "utf8");
     assert.match(await html("own.svg"), /<span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 1"\/><\/svg>Chat<\/span>/);
     assert.doesNotMatch(await html("own.svg"), /by someone/);
-    assert.match(await html("discord"), /<span class="nav-icon"><svg aria-hidden="true"[^>]*>.*<\/svg>Chat<\/span>[^]*<span class="nav-icon">Plain</);
-    await assert.rejects(build(site("discrod")), /no icon called "discrod".*discord/);
+    assert.match(await html("discord-logo"), /<span class="nav-icon"><svg aria-hidden="true"[^>]*>.*<\/svg>Chat<\/span>[^]*<span class="nav-icon">Plain</);
+    await assert.rejects(build(site("discrod")), /no icon called "discrod".*discord-logo/);
     await assert.rejects(build(site("nope.svg")), /Icon not found: .*nope\.svg/);
     await assert.rejects(build(site("empty.svg")), /empty\.svg isn't an SVG/);
 });

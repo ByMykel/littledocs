@@ -124,8 +124,8 @@ export const previews = {
         "GitHub and Privacy links with their icons",
         extraLinks({
             links: [
-                { label: "GitHub", url: "https://github.com/you/demo", icon: loadIcon("", "github") },
-                { label: "Privacy", url: "https://example.com/privacy/", icon: loadIcon("", "privacy-policy") },
+                { label: "GitHub", url: "https://github.com/you/demo", icon: loadIcon("", "github-logo") },
+                { label: "Privacy", url: "https://example.com/privacy/", icon: loadIcon("", "shield") },
             ],
         })
     ),

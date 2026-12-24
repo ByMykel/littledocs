@@ -1,8 +1,8 @@
-These icons are from Iconoir (https://iconoir.com/).
+These icons are from Phosphor (https://phosphoricons.com/), in the bold style.
 
 MIT License
 
-Copyright (c) 2021 Luca Burgio
+Copyright (c) 2023 Phosphor Icons
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
