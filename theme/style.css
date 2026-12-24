@@ -440,6 +440,12 @@ main {
     gap: 0.6rem;
 }
 
+.nav-icon svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
 /* ---------- toc ---------- */
 
 .toc-title {

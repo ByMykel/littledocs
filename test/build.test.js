@@ -79,6 +79,22 @@ test("a site only needs a name, a title and its pages", async () => {
     assert.ok(fs.existsSync(path.join(out, "style.css")));
 });
 
+test("icons of the links", async () => {
+    const site = icon => project({
+        "docs.config.mjs": `export default { name: "D", title: "D", links: [{ label: "Chat", url: "https://example.com", icon: "${icon}" }, { label: "Plain", url: "https://example.com" }], nav: [{ title: "G", pages: ["index"] }] };`,
+        "index.md": "---\ntitle: a\n---\ntext",
+        "own.svg": '<?xml version="1.0"?>\n<!-- by someone -->\n<svg viewBox="0 0 24 24"><path d="M1 1"/></svg>\n',
+        "empty.svg": "",
+    });
+    const html = async icon => fs.readFileSync(path.join((await build(site(icon))).out, "index.html"), "utf8");
+    assert.match(await html("own.svg"), /<span class="nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 1"\/><\/svg>Chat<\/span>/);
+    assert.doesNotMatch(await html("own.svg"), /by someone/);
+    assert.match(await html("discord"), /<span class="nav-icon"><svg aria-hidden="true"[^>]*>.*<\/svg>Chat<\/span>[^]*<span class="nav-icon">Plain</);
+    await assert.rejects(build(site("discrod")), /no icon called "discrod".*discord/);
+    await assert.rejects(build(site("nope.svg")), /Icon not found: .*nope\.svg/);
+    await assert.rejects(build(site("empty.svg")), /empty\.svg isn't an SVG/);
+});
+
 test("unknown variables and missing pages are errors", async () => {
     const config = 'export default { name: "D", title: "D", nav: [{ title: "G", pages: ["index"] }] };';
     await assert.rejects(build(project({ "docs.config.mjs": config })), /no index\.md/);

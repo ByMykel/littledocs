@@ -1,5 +1,6 @@
 // The pictures of these docs. They use the code of littledocs, so they always look like the real thing
 import { fileURLToPath } from "node:url";
+import { iconNames, loadIcon } from "../src/build.js";
 import { escapeHtml } from "../src/html.js";
 import { endpointPage, loadEndpoints } from "../src/json.js";
 import { brand, extraLinks, navGroup, pager, renderPage } from "../src/layout.js";
@@ -122,9 +123,14 @@ export const previews = {
     "preview.links": picture(
         "GitHub and Privacy links with their icons",
         extraLinks({
-            repo: "https://github.com/you/demo",
-            links: [{ label: "Privacy", url: "https://example.com/privacy/", icon: "shield" }],
+            links: [
+                { label: "GitHub", url: "https://github.com/you/demo", icon: loadIcon("", "github") },
+                { label: "Privacy", url: "https://example.com/privacy/", icon: loadIcon("", "privacy-policy") },
+            ],
         })
+    ),
+    "preview.icons": oneBlock(
+        `<ul class="icon-list">${iconNames().map(name => `<li>${loadIcon("", name)}<code>${name}</code></li>`).join("\n")}</ul>`
     ),
     "preview.pager": oneBlock(
         `<div class="preview preview-wide" role="img" aria-label="Links to the previous and the next page"><div inert>${pager({ id: "index", title: "Introduction" }, { id: "config", title: "Config" })}</div></div>`

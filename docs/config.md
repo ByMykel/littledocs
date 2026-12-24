@@ -23,7 +23,7 @@ The config is a JavaScript file that exports an object. Call it `docs.config.mjs
 | --- | --- |
 | `badges` | [Text next to a page](menu-and-sites.html#badges) in the menu |
 | `repo` | Address of the project on GitHub |
-| `links` | [Other links](menu-and-sites.html#links) at the end of the menu |
+| `links` | [Other links](menu-and-sites.html#links) at the end of the menu, with their [icons](menu-and-sites.html#icons) |
 | `sites` | [Your other sites](menu-and-sites.html#sites) |
 | `pager` | `true` to add previous and next links |
 | `footer` | HTML at the end of every page |

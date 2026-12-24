@@ -30,12 +30,28 @@ badges: { status: "95.8%" },
 
 ```js docs.config.js
 repo: "https://github.com/you/demo",
-links: [{ label: "Privacy", url: "https://example.com/privacy/", icon: "shield" }],
+links: [{ label: "Privacy", url: "https://example.com/privacy/", icon: "privacy-policy" }],
 ```
 
 {{preview.links}}
 
-`repo` adds a GitHub link. The icons for `links` are `github`, `npm` and `shield`, or leave `icon` out. With `sameTab: true` the link doesn't open a new tab.
+`repo` adds a GitHub link. With `sameTab: true` a link doesn't open a new tab.
+
+## Icons {#icons}
+
+These [Iconoir](https://iconoir.com/) icons can be used by their name, or you can leave `icon` out:
+
+{{preview.icons}}
+
+For any other icon, from Iconoir or another place, save its SVG in your docs folder and write the path:
+
+```js docs.config.js
+links: [{ label: "Twitch", url: "https://example.com/", icon: "icons/twitch.svg" }],
+```
+
+Other places to find icons are [Phosphor](https://phosphoricons.com/), [Heroicons](https://heroicons.com/) and [Tabler](https://tabler.io/icons).
+
+Your icon goes inside the page, so it doesn't have to be in `assets`. If its color is `currentColor`, it looks like the text of the link, also in dark mode.
 
 ## Previous and next {#pager}
 

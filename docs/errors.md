@@ -10,6 +10,9 @@ description: What each error means and how to fix it.
 | `There is no docs.config.js in ...` | Check the folder in the command |
 | `docs.config.js needs "nav"` | Add that option. `name`, `title` and `nav` are required |
 | `Asset not found: ...` | Fix the path in `assets`. It starts from the config |
+| `There is no icon called "..."` | Use one of the [names](menu-and-sites.html#icons), or the path of an SVG file |
+| `Icon not found: ...` | Fix the path in `icon`. It starts from the config |
+| `... isn't an SVG` | Open that icon file, its content is something else |
 | `Unexpected token 'export'` | Call the config `docs.config.mjs` |
 
 ## In a page {#page}
