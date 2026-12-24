@@ -8,6 +8,7 @@ export default {
     out: "../dist/littledocs",
     assets: ["favicon.svg", "data-example.js", "previews.css", "home.css"],
     styles: ["previews.css"],
+    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "shield", sameTab: true }],
     pager: true,
     llms: true,
     nav: [
